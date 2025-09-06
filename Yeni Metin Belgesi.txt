@@ -1,0 +1,1 @@
+cd "C:\Users\mumi5\OneDrive\Masaüstü\my_game_recommender"

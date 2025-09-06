@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Steam Oyun Öneri Sistemi</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1b1b1b;
+            color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: #2b2b2b;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            text-align: center;
+            color: #66c0f4;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        select, input[type="text"] {
+            padding: 10px;
+            width: 60%;
+            margin-right: 10px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #66c0f4;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: #1b1b1b;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #4aa3d8;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            background-color: #3b3b3b;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Steam Oyun Öneri Sistemi</h1>
+<form method="POST" id="game-form">
+    <div class="form-group">
+        <label for="game">Oyun adı:</label>
+        <input type="text" name="game" list="game-list" placeholder="Oyun adı yazın..." required>
+        <datalist id="game-list">
+            {% for game in games %}
+                <option value="{{ game }}">
+            {% endfor %}
+        </datalist>
+    </div>
+
+    <div class="form-group">
+        <label for="genre">Tür seçin:</label>
+        <select name="genre">
+            <option value="">Tümü</option>
+            {% for g in genres %}
+                <option value="{{ g }}">{{ g }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="platform">Platform seçin:</label>
+        <select name="platform">
+            <option value="">Tümü</option>
+            {% for p in platforms %}
+                <option value="{{ p }}">{{ p }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <button type="submit">Öneri Al</button>
+    </div>
+</form>
+
+<form method="POST" id="game-form">
+    <label for="dream_text">Hayalindeki oyunu anlat:</label><br>
+    <textarea name="dream_text" rows="3" cols="40" placeholder="Örn: Sniper kullanabildiğim, canavara dönüşebildiğim, uçabildiğim bir oyun..."></textarea><br>
+    <button type="submit">Hayalime Uygun Oyun Bul</button>
+</form>
+
+<script>
+    document.getElementById("game-form").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault(); // textarea içinde satır atlamasını engellemek için
+            this.submit();
+        }
+    });
+</script>
+
+{% if recommendations %}
+    <h2>Önerilen Oyunlar:</h2>
+    <div class="recommendations">
+        {% for game in recommendations %}
+            <div class="game-card">
+                <a href="{{ game.link }}" target="_blank">
+                    <img src="{{ game.image_url }}" alt="{{ game.name }}">
+                </a>
+                <h3>{{ game.name }}</h3>
+                <p>{{ game.description }}</p>
+            </div>
+
+        {% endfor %}
+
+
+    </div>
+
+{% endif %}
+
+    </div>
+</body>
+</html>
